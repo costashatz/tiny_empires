@@ -2,6 +2,26 @@
 
 A lightweight, kid-friendly **3D ancient-civilizations strategy board game** built with **Vanilla JS + Three.js + Vite** — where every single board tile, mountain range, road, embossed nameplate, miniature, and die is modeled at **exact 1:1 millimeter scale** with built-in **FDM 3D-printable `.stl` export** and a printable **7-page illustrated rulebook + 18-card deck**.
 
+![Tiny Empires — 3D Topographic World Board](docs/images/board-overview.png)
+
+### 📖 Official Illustrated Rulebooks & Printable 18-Card Deck (A4 PDF)
+- 🇬🇧 **[Tiny Empires — Official Rulebook & Empire Cards (English PDF)](docs/Tiny-Empires-Rulebook-EN.pdf)** *(7 full-bleed A4 pages)*
+- 🇬🇷 **[Μικρές Αυτοκρατορίες — Επίσημο Βιβλίο Κανόνων & Κάρτες (Ελληνικά PDF)](docs/Tiny-Empires-Rulebook-GR.pdf)** *(7 σελίδες A4)*
+
+---
+
+## 🖼️ Game & 3D Board Gallery
+
+| Four Ancient Civilizations (`1` / `3` / `5` Armies) | 3D Dice Combat, Stone Roads & Embossed Realms |
+| :---: | :---: |
+| ![Four Ancient Civilizations](docs/images/civilizations-lineup.png) | ![3D Dice Battle Close-Up](docs/images/battle-closeup.png) |
+
+<p align="center">
+  <img src="docs/images/board-assembly.png" alt="6 Interlocking Jigsaw Map Tiles" width="78%" />
+  <br />
+  <em>6 interlocking 180 × 180 mm dovetail jigsaw tiles forming the 540 × 360 mm topographic world board.</em>
+</p>
+
 ---
 
 ## ✨ Features
@@ -74,6 +94,7 @@ npm run preview
 
 ```text
 ├── index.html                  # App shell & HUD layout
+├── docs/                       # README figures + official EN & ΕΛ A4 PDF rulebooks
 ├── public/models/              # Sculpted FDM-ready civilization miniature STLs + ATTRIBUTION.md
 └── src/
     ├── main.js                 # App bootstrap, turn flow, bot pacing, live action headlines
