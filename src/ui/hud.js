@@ -1,5 +1,5 @@
 import { CIVILIZATIONS, CIVILIZATION_LIST, PLAYER_PRESETS, TERRITORY_BY_ID } from '../data/mapData.js';
-import { PHASES } from '../game/gameState.js';
+import { PHASES, getCombatDiceCounts } from '../game/gameState.js';
 import { t, getTerritoryName, getPlateName, getCivText } from '../i18n.js';
 
 export class HUD {
@@ -426,20 +426,19 @@ export class HUD {
 
       const last = game.lastCombatResult;
       if (last && last.fromId === game.selectedFrom && last.toId === game.selectedTo) {
+        const pairs = Math.min(last.atkDice.length, last.defDice.length);
         this.el.atkDiceDisplay.innerHTML = last.atkDice
-          .map((d) => `<span class="die-chip atk">${d}</span>`)
+          .map((d, i) => `<span class="die-chip atk${i >= pairs ? ' unused' : ''}">${d}</span>`)
           .join('');
         this.el.defDiceDisplay.innerHTML = last.defDice
           .map((d) => `<span class="die-chip def">${d}</span>`)
           .join('');
         this.el.combatStatus.textContent = str.combatResult(last.atkLosses, last.defLosses);
       } else {
+        const { atkDiceCount, defDiceCount } = getCombatDiceCounts(atkArmies, defArmies);
         this.el.atkDiceDisplay.innerHTML = '—';
         this.el.defDiceDisplay.innerHTML = '—';
-        this.el.combatStatus.textContent = str.combatReady(
-          Math.min(2, atkArmies - 1),
-          Math.min(2, defArmies)
-        );
+        this.el.combatStatus.textContent = str.combatReady(atkDiceCount, defDiceCount);
       }
     }
 

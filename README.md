@@ -33,7 +33,7 @@ A lightweight, kid-friendly **3D ancient-civilizations strategy board game** bui
   - **Aztec Empire** — Eagle Warrior (`1`), Serpent Barge (`3`), Step Pyramid (`5`)
   - **Ancient Egyptians** — Pharaoh Guard (`1`), Solar Barge (`3`), Giza Complex (`5`)
 - **Two Victory Modes**: *Quick Conquest* (first to **12 realms**, ~15–20 min) or *World Empire* (all **21 realms**).
-- **Clear 2v2 Dice Combat**: Animated 3D dice rolls on the board, ties go to the defender, and a live combat breakdown panel for both human and bot battles.
+- **Exciting 3-vs-2 Dice Combat**: Attacker rolls up to **3 Red dice** and the Defender always rolls **1 fewer White die** (max 2, or 1v1 when attacking with 1); compare the top 2 pairs with ties going to the defender, animated in 3D with a live combat breakdown panel for both human and bot battles.
 - **3-Symbol Empire Cards**: Capture a realm to earn a card (*Soldier*, *Warship*, or *Monument*) and trade 3 matching or 1 of each for **`+4` bonus armies**.
 - **Unlimited Fortify Moves & Undo**: Freely reposition armies across connected friendly realms during Fortify, and press **`↩ Undo`** (or **`Z` / `Ctrl+Z`**) to undo non-final actions (reinforcements, card trades, fortify moves — attacks remain final).
 - **Easy-to-Follow Pacing**: Live top-center **Action Headline Pop-Ups** for every human and bot move, 2-beat telegraphed bot attacks with glowing 3D arcs, and a top-bar **Bot Speed toggle** (`🐢 Slow` / `🚶 Normal` / `⚡ Fast`).
@@ -81,7 +81,7 @@ npm run preview
 | Soldiers (`1` Army) | **14 per empire** | 56 total for 4 players |
 | Warships (`3` Armies) | **6 per empire** | 24 total for 4 players |
 | Monuments (`5` Armies) | **6 per empire** | 24 total for 4 players |
-| 20 mm Battle Dice | **4** | 2 Crimson (Attack) + 2 Ivory White (Defense) |
+| 20 mm Battle Dice | **5** | 3 Crimson (Attack) + 2 Ivory White (Defense) |
 
 **Recommended FDM Slicer Settings & Board Assembly:**
 - **Nozzle:** `0.4 mm` | **Layer Height:** `0.20 mm` (board) / `0.16 mm` (miniatures) | **Infill:** `15%` Gyroid | **Supports:** None required
@@ -103,7 +103,7 @@ npm run preview
     ├── data/
     │   └── mapData.js          # Single source of truth: board dimensions, 6 plates, 21 realms, 33 routes, 4 civs
     ├── game/
-    │   ├── gameState.js        # Rules engine: reinforcements, 2v2 combat, cards, unlimited fortify, undo stack
+    │   ├── gameState.js        # Rules engine: reinforcements, 3v2 combat, cards, unlimited fortify, undo stack
     │   └── aiPlayer.js         # Friendly strategic bot AI
     ├── geometry/
     │   ├── boardGeometry.js    # Watertight heightmap terrain, roads, harbors, trees, compass, nameplates

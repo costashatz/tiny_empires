@@ -22,6 +22,20 @@ export const VICTORY_MODES = {
 export const QUICK_TARGET = 12;
 export const MAX_HAND_SIZE = 5;
 
+/**
+ * Combat Dice Rule:
+ * - Attacker rolls at most 3 Red dice (always leaving 1 army behind: min(3, atkArmies - 1)).
+ * - Defender always rolls ONE LESS than the attacker (3->2, 2->1), except when attacked with 1 die
+ *   (1->1), and never more than the defending armies present.
+ * - Compare the highest pairs (at most the top 2 attacker dice); ties go to the Defender.
+ */
+export function getCombatDiceCounts(atkArmies, defArmies) {
+  const atkDiceCount = Math.max(0, Math.min(3, atkArmies - 1));
+  const defDiceCap = Math.max(1, atkDiceCount - 1);
+  const defDiceCount = Math.max(0, Math.min(defArmies, defDiceCap));
+  return { atkDiceCount, defDiceCount };
+}
+
 function createShuffledDeck() {
   // Balanced 18-card Empire Deck (6 Soldier, 6 Ship, 6 Monument)
   const deck = [
@@ -342,8 +356,7 @@ export class GameState {
     // Attacks are final — clear undo history as soon as dice roll!
     this.clearUndoStack();
 
-    const atkDiceCount = Math.min(2, atk.armies - 1);
-    const defDiceCount = Math.min(2, def.armies);
+    const { atkDiceCount, defDiceCount } = getCombatDiceCounts(atk.armies, def.armies);
 
     const roll = (n) =>
       Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 6)).sort((a, b) => b - a);

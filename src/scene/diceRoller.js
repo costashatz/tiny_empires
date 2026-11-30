@@ -35,14 +35,14 @@ export class DiceRoller3D {
         val,
         color: 0xf43f5e,
         pipColor: 0xffffff,
-        targetX: -28 - i * 28,
+        targetX: -24 - i * 26,
         targetZ: 96,
       })),
       ...defValues.map((val, i) => ({
         val,
         color: 0xf8fafc,
         pipColor: 0x0f172a,
-        targetX: 28 + i * 28,
+        targetX: 26 + i * 26,
         targetZ: 96,
       })),
     ];

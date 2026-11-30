@@ -13,7 +13,7 @@ const RULEBOOK_CONTENT = {
     coverSub: 'Ancient Civilizations Strategy Board Game • Ages 6+ • 2–4 Players • 15–20 Minutes',
     captionBoard: 'The Ancient World Board: 6 interlocking map tiles, 21 named historic realms, stone roads, golden sea routes & compass rose.',
     captionPieces: 'The Four Ancient Empires: Front = Soldier (1 Army) • Middle = Warship (3 Armies) • Back = Monument (5 Armies).',
-    captionBattle: 'Battle Example (Hellas vs. Roma): Red rolls 6 & 3, White rolls 5 & 3 → 6 beats 5 (Defender loses 1), 3 ties 3 (Defender wins ties, Attacker loses 1).',
+    captionBattle: 'Battle Example (Hellas vs. Roma): Red rolls 6, 3 & 2, White rolls 5 & 3 → Compare the 2 highest Red (6, 3) vs. White (5, 3): 6 beats 5 (Defender loses 1), 3 ties 3 (Defender wins ties, Attacker loses 1; Red 2 is ignored).',
     captionAssembly: 'Board Setup: Snap the 6 interlocking map tiles together like a jigsaw puzzle so the raised border frames the outside.',
 
     boxTitle: 'What’s in the Box',
@@ -21,7 +21,7 @@ const RULEBOOK_CONTENT = {
       '<strong>6 Interlocking Map Tiles</strong> forming the Ancient World Board (6 regions, 21 named historic realms)',
       '<strong>4 Civilization Army Sets</strong> (14 Soldiers, 6 Warships &amp; 6 Monuments per empire)',
       '<strong>18 Empire Cards</strong> (6 Soldier, 6 Warship, 6 Monument)',
-      '<strong>4 Battle Dice</strong> (2 Crimson Attack Dice + 2 Ivory Defense Dice)',
+      '<strong>5 Battle Dice</strong> (3 Crimson Attack Dice + 2 Ivory Defense Dice)',
     ],
 
     sec1Title: '1. Goal of the Game & Your Army Pieces',
@@ -62,16 +62,15 @@ const RULEBOOK_CONTENT = {
       '<strong>Valid Targets:</strong> You may attack any rival realm connected to yours by a <strong>raised cobblestone land road</strong> OR by a <strong>harbor pier &amp; golden stepping-stone sea route</strong>.',
       '<strong>World Wrap-Around Route:</strong> The golden stepping stones on the far left of <em>Beringia</em> connect directly to the far right of <em>Scythia</em>—armies can sail across the edge of the world!',
     ],
-    diceTableHead: ['Side', 'Armies on Realm', 'Dice Rolled'],
+    diceTableHead: ['Attacker Armies', '🔴 Attacker Rolls', '⚪ Defender Rolls (Always 1 Less, Min 1)'],
     diceRows: [
-      ['🔴 Attacker', '2 armies', '1 Red Die (1 army stays behind)'],
-      ['🔴 Attacker', '3 or more armies', '2 Red Dice (Maximum)'],
-      ['⚪ Defender', '1 army', '1 White Die'],
-      ['⚪ Defender', '2 or more armies', '2 White Dice (Maximum)'],
+      ['4 or more armies', '3 Red Dice (Max)', '2 White Dice (1 if Defender has 1 army)'],
+      ['3 armies', '2 Red Dice', '1 White Die (1 less than Attacker)'],
+      ['2 armies', '1 Red Die (1 stays)', '1 White Die (1 vs. 1)'],
     ],
     diceCallout1: '🔴 6  >  ⚪ 5  →  Defender loses 1 army',
     diceCallout2: '🔴 3  =  ⚪ 3  →  Tie! Defender wins (Attacker loses 1 army)',
-    sec4Resolve: `<strong>Resolving Each Roll:</strong> Both players roll simultaneously. Pair the <strong>highest Red die against the highest White die</strong>. If both players rolled 2 dice, also pair the <strong>second-highest Red die against the second-highest White die</strong> (any extra unpaired die is ignored). For each pair, the <strong>higher number wins</strong>—and <strong>ties ALWAYS go to the Defender!</strong> Remove 1 army for each lost comparison.<br/><br/><strong>Example (2 vs. 1):</strong> Attacker rolls Red <code>5, 2</code> and Defender rolls White <code>4</code>. Only compare <code>5 vs. 4</code> → Defender loses 1 army (the Red <code>2</code> is ignored).<br/><br/><strong>Conquering a Realm:</strong> When the Defender’s last army on a realm is removed, you immediately conquer it! Move <strong>at least 1 army</strong>—and as many as you like, leaving at least 1 behind—from your attacking realm into the newly conquered realm. You may then continue attacking from that realm or any other.<br/><br/><strong>Eliminating an Empire:</strong> If a rival loses their very last realm on the board, they are eliminated from the game (their remaining Empire Cards are placed in the discard pile).`,
+    sec4Resolve: `<strong>Resolving Each Roll:</strong> Both players roll simultaneously. The Attacker rolls at most <strong>3 Red dice</strong>, and the Defender always rolls <strong>one fewer White die</strong> (at most 2, and never more than their defending armies)—<em>except when attacking with 1 die, in which case the Defender also rolls 1 die</em>. Compare the <strong>highest Red die against the highest White die</strong>; if the Defender rolled 2 dice, also compare the <strong>2nd-highest Red die against the 2nd-highest White die</strong> (any lowest unpaired Red die is ignored). Higher number wins, and <strong>ties ALWAYS go to the Defender!</strong><br/><br/><strong>Example (3 vs. 2):</strong> Attacker rolls Red <code>6, 3, 2</code> and Defender rolls White <code>5, 3</code>. Compare the 2 highest Red (<code>6, 3</code>) vs. White (<code>5, 3</code>): <code>6 &gt; 5</code> (Defender -1), <code>3 = 3</code> (Attacker -1), and Red <code>2</code> is ignored.<br/><br/><strong>Conquering a Realm:</strong> When the Defender’s last army on a realm is removed, you immediately conquer it! Move <strong>at least 1 army</strong>—and as many as you like, leaving at least 1 behind—from your attacking realm into the newly conquered realm. You may then continue attacking from that realm or any other.<br/><br/><strong>Eliminating an Empire:</strong> If a rival loses their very last realm on the board, they are eliminated from the game (their remaining Empire Cards are placed in the discard pile).`,
 
     sec5Title: '5. Phase 3 — Fortify (Free Army Reorganization)',
     sec5Body: `After you finish all attacks, you may make <strong>as many Fortify moves as you like</strong> to reposition your forces for defense or your next turn:`,
@@ -94,14 +93,14 @@ const RULEBOOK_CONTENT = {
     sec7Title: '7. Quick-Reference Turn Checklist & Commander Tips',
     checklist: [
       '<strong>1. Reinforce:</strong> Collect Base Armies + Region Bonuses (+4 if trading 3 Empire Cards) and deploy all of them.',
-      '<strong>2. Attack:</strong> Battle neighbors with up to 2 Red vs. 2 White dice (ties go to Defender). Move at least 1 army into conquered realms.',
+      '<strong>2. Attack:</strong> Battle neighbors with up to 3 Red vs. 1-less White dice (1v1 when attacking with 1; compare the top 2 Red, ties go to Defender). Move at least 1 army into conquered realms.',
       '<strong>3. Fortify:</strong> Make as many troop marches as you like along connected friendly realms.',
       '<strong>4. Draw Card:</strong> If you conquered at least 1 realm this turn, draw 1 Empire Card. Pass the dice clockwise!',
     ],
     tipsTitle: '💡 Strategy Tips for Young Commanders',
     tips: [
       '<strong>Claim a Small Region Early:</strong> 3-realm regions like <em>Andean Realms</em>, <em>Nile &amp; Carthage</em>, or <em>Southern Seas</em> are easiest to complete for a steady +2 armies every single turn!',
-      '<strong>Attack with Strength:</strong> Because ties favor the Defender, try to attack with at least 1 or 2 more armies than the defender so you can roll 2 Red dice.',
+      '<strong>Attack with Strength:</strong> Attacking with 4+ armies lets you roll 3 Red dice (comparing your 2 highest!) while the Defender rolls 1 fewer die—a huge advantage!',
       '<strong>Don’t Forget Fortify:</strong> Pull extra troops out of safe inner realms and move them to your front-line borders before ending your turn!',
     ],
 
@@ -124,7 +123,7 @@ const RULEBOOK_CONTENT = {
     coverSub: 'Επιτραπέζιο Στρατηγικής Αρχαίων Πολιτισμών • Ηλικίες 6+ • 2–4 Παίκτες • 15–20 Λεπτά',
     captionBoard: 'Το Ταμπλό του Αρχαίου Κόσμου: 6 κουμπωτά κομμάτια χάρτη, 21 ονοματισμένες ιστορικές περιοχές, πέτρινοι δρόμοι, χρυσές θαλάσσιες γέφυρες & πυξίδα.',
     captionPieces: 'Οι Τέσσερις Αρχαίοι Πολιτισμοί: Μπροστά = Πολεμιστής (1) • Μέση = Πλοίο (3) • Πίσω = Μνημείο (5).',
-    captionBattle: 'Παράδειγμα Μάχης (Ελλάς vs Ρώμη): Κόκκινα 6 & 3 εναντίον Άσπρα 5 & 3 → το 6 νικάει το 5 (-1 Αμυνόμενος), στο 3=3 κερδίζει ο Αμυνόμενος (-1 Επιτιθέμενος).',
+    captionBattle: 'Παράδειγμα Μάχης (Ελλάς vs Ρώμη): Κόκκινα 6, 3 & 2 εναντίον Άσπρα 5 & 3 → Συγκρίνουμε τα 2 μεγαλύτερα Κόκκινα (6, 3) με τα Άσπρα (5, 3): 6 > 5 (-1 Αμυνόμενος), 3 = 3 (-1 Επιτιθέμενος· το 2 αγνοείται).',
     captionAssembly: 'Συναρμολόγηση Ταμπλό: Κουμπώστε τα 6 κομμάτια του χάρτη μεταξύ τους σαν παζλ ώστε το ανάγλυφο πλαίσιο να περιβάλλει το ταμπλό.',
 
     boxTitle: 'Περιεχόμενα Παιχνιδιού',
@@ -132,7 +131,7 @@ const RULEBOOK_CONTENT = {
       '<strong>6 Κουμπωτά Κομμάτια Χάρτη</strong> που σχηματίζουν το Ταμπλό του Αρχαίου Κόσμου (6 ήπειροι, 21 ονοματισμένες περιοχές)',
       '<strong>4 Σετ Πολιτισμών</strong> (14 Πολεμιστές, 6 Πλοία &amp; 6 Μνημεία ανά πολιτισμό)',
       '<strong>18 Κάρτες Αυτοκρατορίας</strong> (6 Πολεμιστές, 6 Πλοία, 6 Μνημεία)',
-      '<strong>4 Ζάρια Μάχης</strong> (2 Κόκκινα Επίθεσης + 2 Άσπρα Άμυνας)',
+      '<strong>5 Ζάρια Μάχης</strong> (3 Κόκκινα Επίθεσης + 2 Άσπρα Άμυνας)',
     ],
 
     sec1Title: '1. Σκοπός του Παιχνιδιού & Αξία Πιονιών',
@@ -173,16 +172,15 @@ const RULEBOOK_CONTENT = {
       '<strong>Έγκυροι Στόχοι:</strong> Μπορείς να επιτεθείς σε οποιαδήποτε εχθρική περιοχή συνδέεται με τη δική σου μέσω <strong>ανάγλυφου πέτρινου δρόμου</strong> Ή μέσω <strong>λιμανιού &amp; χρυσής θαλάσσιας γέφυρας</strong>.',
       '<strong>Περίπλους του Κόσμου:</strong> Οι χρυσές θαλάσσιες πέτρες στο αριστερό άκρο της <em>Βεριγγίας</em> ενώνονται απευθείας με το δεξί άκρο της <em>Σκυθίας</em>—οι στρατοί μπορούν να πλεύσουν από τη μία άκρη του χάρτη στην άλλη!',
     ],
-    diceTableHead: ['Πλευρά', 'Στρατοί στην Περιοχή', 'Ζάρια που Ρίχνει'],
+    diceTableHead: ['Στρατοί Επιτιθέμενου', '🔴 Επιτιθέμενος', '⚪ Αμυνόμενος (Πάντα 1 Λιγότερο, Ελάχ. 1)'],
     diceRows: [
-      ['🔴 Επιτιθέμενος', '2 στρατοί', '1 Κόκκινο Ζάρι (1 μένει πίσω)'],
-      ['🔴 Επιτιθέμενος', '3 ή περισσότεροι', '2 Κόκκινα Ζάρια (Μέγιστο)'],
-      ['⚪ Αμυνόμενος', '1 στρατός', '1 Άσπρο Ζάρι'],
-      ['⚪ Αμυνόμενος', '2 ή περισσότεροι', '2 Άσπρα Ζάρια (Μέγιστο)'],
+      ['4 ή περισσότεροι', '3 Κόκκινα Ζάρια (Μέγ.)', '2 Άσπρα Ζάρια (1 αν έχει 1 στρατό)'],
+      ['3 στρατοί', '2 Κόκκινα Ζάρια', '1 Άσπρο Ζάρι (1 λιγότερο)'],
+      ['2 στρατοί', '1 Κόκκινο Ζάρι (1 μένει)', '1 Άσπρο Ζάρι (1 εναντίον 1)'],
     ],
     diceCallout1: '🔴 6  >  ⚪ 5  →  Ο Αμυνόμενος χάνει 1 στρατό',
     diceCallout2: '🔴 3  =  ⚪ 3  →  Ισοπαλία! Κερδίζει ο Αμυνόμενος (Επιτιθέμενος -1)',
-    sec4Resolve: `<strong>Επίλυση Μάχης:</strong> Οι δύο παίκτες ρίχνουν τα ζάρια ταυτόχρονα. Συγκρίνετε το <strong>μεγαλύτερο Κόκκινο με το μεγαλύτερο Άσπρο ζάρι</strong>. Αν και οι δύο έριξαν 2 ζάρια, συγκρίνετε και το <strong>δεύτερο Κόκκινο με το δεύτερο Άσπρο</strong> (αν περισσεύει ζάρι, αγνοείται). Σε κάθε ζευγάρι κερδίζει ο <strong>μεγαλύτερος αριθμός</strong>—και <strong>στις ισοπαλίες κερδίζει ΠΑΝΤΑ ο Αμυνόμενος!</strong> Αφαιρείται 1 στρατός για κάθε χαμένη σύγκριση.<br/><br/><strong>Παράδειγμα (2 εναντίον 1):</strong> Ο Επιτιθέμενος φέρνει Κόκκινα <code>5, 2</code> και ο Αμυνόμενος Άσπρο <code>4</code>. Συγκρίνουμε μόνο <code>5 vs 4</code> → ο Αμυνόμενος χάνει 1 στρατό (το Κόκκινο <code>2</code> αγνοείται).<br/><br/><strong>Κατάκτηση Περιοχής:</strong> Όταν φύγει ο τελευταίος αμυνόμενος, κατακτάς αμέσως την περιοχή! Μετακίνησε <strong>τουλάχιστον 1 στρατό</strong>—και όσους άλλους θέλεις, αφήνοντας πάντα τουλάχιστον 1 πίσω—στη νέα περιοχή σου. Μπορείς να συνεχίσεις επιθέσεις από εκεί ή από αλλού.<br/><br/><strong>Αποκλεισμός Πολιτισμού:</strong> Αν ένας αντίπαλος χάσει και την τελευταία του περιοχή, αποκλείεται από το παιχνίδι (οι κάρτες του μπαίνουν στα σκάρτα).`,
+    sec4Resolve: `<strong>Επίλυση Μάχης:</strong> Οι δύο παίκτες ρίχνουν τα ζάρια ταυτόχρονα. Ο Επιτιθέμενος ρίχνει έως <strong>3 Κόκκινα ζάρια</strong> και ο Αμυνόμενος ρίχνει πάντα <strong>ένα ζάρι λιγότερο</strong> (έως 2, και ποτέ περισσότερα από τους στρατούς του)—<em>εκτός αν η επίθεση γίνεται με 1 ζάρι, οπότε και ο Αμυνόμενος ρίχνει 1</em>. Συγκρίνετε το <strong>μεγαλύτερο Κόκκινο με το μεγαλύτερο Άσπρο</strong>· αν ο Αμυνόμενος έριξε 2 ζάρια, συγκρίνετε και το <strong>2ο μεγαλύτερο Κόκκινο με το 2ο Άσπρο</strong> (το μικρότερο Κόκκινο αγνοείται). Ο μεγαλύτερος αριθμός κερδίζει και <strong>στις ισοπαλίες κερδίζει ΠΑΝΤΑ ο Αμυνόμενος!</strong><br/><br/><strong>Παράδειγμα (3 εναντίον 2):</strong> Ο Επιτιθέμενος φέρνει Κόκκινα <code>6, 3, 2</code> και ο Αμυνόμενος Άσπρα <code>5, 3</code>. Συγκρίνουμε τα 2 μεγαλύτερα Κόκκινα (<code>6, 3</code>) με τα Άσπρα (<code>5, 3</code>): <code>6 &gt; 5</code> (-1 Αμυνόμενος), <code>3 = 3</code> (-1 Επιτιθέμενος), ενώ το <code>2</code> αγνοείται.<br/><br/><strong>Κατάκτηση Περιοχής:</strong> Όταν φύγει ο τελευταίος αμυνόμενος, κατακτάς αμέσως την περιοχή! Μετακίνησε <strong>τουλάχιστον 1 στρατό</strong>—και όσους άλλους θέλεις, αφήνοντας πάντα τουλάχιστον 1 πίσω—στη νέα περιοχή σου. Μπορείς να συνεχίσεις επιθέσεις από εκεί ή από αλλού.<br/><br/><strong>Αποκλεισμός Πολιτισμού:</strong> Αν ένας αντίπαλος χάσει και την τελευταία του περιοχή, αποκλείεται από το παιχνίδι (οι κάρτες του μπαίνουν στα σκάρτα).`,
 
     sec5Title: '5. Φάση 3 — Οχύρωση (Ελεύθερες Μετακινήσεις)',
     sec5Body: `Αφού τελειώσεις τις επιθέσεις σου, μπορείς να κάνεις <strong>όσες κινήσεις Οχύρωσης θέλεις</strong> για να οργανώσεις την άμυνά σου:`,
@@ -205,14 +203,14 @@ const RULEBOOK_CONTENT = {
     sec7Title: '7. Σύνοψη Γύρου & Συμβουλές Στρατηγικής',
     checklist: [
       '<strong>1. Ενίσχυση:</strong> Πάρε Βασικούς Στρατούς + Μπόνους Ηπείρου (+4 αν δώσεις 3 Κάρτες) και τοποθέτησέ τους όλους.',
-      '<strong>2. Επίθεση:</strong> Πολέμησε γειτονικές περιοχές με έως 2 Κόκκινα vs 2 Άσπρα ζάρια (στις ισοπαλίες κερδίζει ο Αμυνόμενος). Μπες με τουλάχιστον 1 στρατό όταν κατακτάς.',
+      '<strong>2. Επίθεση:</strong> Πολέμησε γειτονικές περιοχές με έως 3 Κόκκινα vs 1 λιγότερο Άσπρο ζάρι (1v1 όταν επιτίθεσαι με 1· συγκρίνουμε τα 2 μεγαλύτερα, ισοπαλίες στον Αμυνόμενο). Μπες με τουλάχιστον 1 στρατό όταν κατακτάς.',
       '<strong>3. Οχύρωση:</strong> Κάνε όσες μετακινήσεις στρατών θέλεις μέσα από δικές σου συνδεδεμένες περιοχές.',
       '<strong>4. Τράβηγμα Κάρτας:</strong> Αν κατέκτησες τουλάχιστον 1 περιοχή, τράβηξε 1 Κάρτα Αυτοκρατορίας. Δώσε τα ζάρια στον επόμενο παίκτη!',
     ],
     tipsTitle: '💡 Συμβουλές για Νέους Στρατηγούς',
     tips: [
       '<strong>Κλείσε Γρήγορα μια Μικρή Ήπειρο:</strong> Οι ήπειροι των 3 περιοχών (<em>Βασίλεια Άνδεων</em>, <em>Νείλος &amp; Καρχηδόνα</em>, <em>Νότιες Θάλασσες</em>) κατακτώνται πιο εύκολα και δίνουν +2 στρατούς σε κάθε γύρο!',
-      '<strong>Επιτέσου με Υπεροχή:</strong> Επειδή στις ισοπαλίες κερδίζει ο Αμυνόμενος, φρόντισε να έχεις τουλάχιστον 1–2 στρατούς παραπάνω ώστε να ρίχνεις 2 Κόκκινα ζάρια.',
+      '<strong>Επιτέσου με Υπεροχή:</strong> Με 4+ στρατούς ρίχνεις 3 Κόκκινα ζάρια (και κρατάς τα 2 μεγαλύτερα!) ενώ ο Αμυνόμενος ρίχνει 1 λιγότερο—μεγάλο πλεονέκτημα!',
       '<strong>Μην Ξεχνάς την Οχύρωση:</strong> Φέρε τους στρατούς από τις ασφαλείς εσωτερικές περιοχές σου μπροστά στα σύνορα πριν τελειώσεις τον γύρο σου!',
     ],
 

@@ -200,6 +200,6 @@ TINY EMPIRES — 3D PRINTING & TABLETOP GUIDE
 3. ANCIENT CIVILIZATIONS PIECE SETS (104 Miniatures Total for 4 Players)
 ${civLines}
 
-   Dice: Print 2 Crimson (Attacker) + 2 Ivory White (Defender) 20mm Dice.
+   Dice: Print 3 Crimson (Attacker) + 2 Ivory White (Defender) 20mm Dice.
 `;
 }

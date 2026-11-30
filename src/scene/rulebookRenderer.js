@@ -221,12 +221,13 @@ export function generateRulebookSnapshots() {
     scene.add(tube);
 
     // Actual 3D-printable 20mm Dice resting on the Mediterranean ocean right in front!
-    // Attacker (Red): 6 and 3 | Defender (White): 5 and 3
+    // Attacker (Red): 6, 3, 2 (top 2 compared!) | Defender (White): 5, 3
     const diceSpecs = [
-      { val: 6, color: 0xcf2e2e, pip: 0xfef3c7, x: -34, z: -2, yaw: 0.18 },
-      { val: 3, color: 0xcf2e2e, pip: 0xfef3c7, x: -10, z: 3, yaw: -0.22 },
-      { val: 5, color: 0xf8f4e8, pip: 0x1e293b, x: 18, z: 2, yaw: 0.15 },
-      { val: 3, color: 0xf8f4e8, pip: 0x1e293b, x: 42, z: -3, yaw: -0.18 },
+      { val: 6, color: 0xcf2e2e, pip: 0xfef3c7, x: -50, z: -2, yaw: 0.16 },
+      { val: 3, color: 0xcf2e2e, pip: 0xfef3c7, x: -26, z: 4, yaw: -0.2 },
+      { val: 2, color: 0xcf2e2e, pip: 0xfef3c7, x: -3, z: -1, yaw: 0.24 },
+      { val: 5, color: 0xf8f4e8, pip: 0x1e293b, x: 26, z: 3, yaw: 0.14 },
+      { val: 3, color: 0xf8f4e8, pip: 0x1e293b, x: 50, z: -2, yaw: -0.18 },
     ];
     for (const d of diceSpecs) {
       const die = createDieMesh(d.color, d.pip, 18);
