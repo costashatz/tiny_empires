@@ -298,6 +298,7 @@ function updateBotSpeedButton() {
 
 function applyTopBarTranslations() {
   const str = t();
+  document.title = str.appTitle;
   document.getElementById('brand-title').textContent = str.appTitle;
   document.getElementById('brand-sub').textContent = str.appSub;
   document.getElementById('btn-mode-play').textContent = str.modePlay;

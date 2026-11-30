@@ -244,22 +244,19 @@ export function generateRulebookSnapshots() {
   })();
 
   // --------------------------------------------------------------------------
-  // 4. EXPLODED 6-PLATE JIGSAW ASSEMBLY DIAGRAM (Actual 3D-printed dovetail joints!)
+  // 4. EXPLODED 6-PLATE JIGSAW ASSEMBLY DIAGRAM (Combined / pre-attached map tiles!)
   // --------------------------------------------------------------------------
   const assemblyView = (() => {
     const scene = createStudioScene(0xf5ead2);
-    const { root, plateGroups } = buildBoardSceneGroup(BOARD.defaultTolerance, true);
+    const { root, plateGroups } = buildBoardSceneGroup(BOARD.defaultTolerance, false);
     scene.add(root);
 
-    // Explode plates horizontally and lift continents slightly to illustrate snap-together assembly
+    // Explode the 6 interlocking map tiles horizontally (continents stay firmly attached!)
     for (const plate of PLATES) {
       const grp = plateGroups[plate.id];
       const oc = plate.col - 1;
       const or = plate.row - 0.5;
-      grp.position.set(plate.centerX + oc * 26, 0, plate.centerY + or * 24);
-      if (grp.userData.continentGroup) {
-        grp.userData.continentGroup.position.y = 14;
-      }
+      grp.position.set(plate.centerX + oc * 24, 0, plate.centerY + or * 22);
     }
 
     const cam = new THREE.PerspectiveCamera(36, 960 / 450, 10, 2000);

@@ -1,10 +1,10 @@
 /**
- * Bilingual Internationalization (EN / GR) for Empires of Antiquity — Risk Kids 3D
+ * Bilingual Internationalization (EN / GR) for Tiny Empires
  */
 
 export const STRINGS = {
   en: {
-    appTitle: 'Empires of Antiquity',
+    appTitle: 'Tiny Empires',
     appSub: 'Ancient Civilizations • 540 × 360 mm Topographic 3D Board',
     modePlay: '⚔️ Play Game',
     modePrint: '🖨️ 3D Print & STL Studio',
@@ -153,7 +153,7 @@ export const STRINGS = {
     slicerGuideTitle: 'FDM Slicer Quick Guide',
     slicerL1: '<strong>Layer Height:</strong> 0.20 mm board / 0.16 mm miniatures, 15% infill',
     slicerL2: '<strong>Supports:</strong> None required! Relief mountains, compass & all 12 pieces are support-free.',
-    slicerL3: '<strong>Color Swap:</strong> Ocean <code>0–4.0 mm</code> → Realm Land &amp; Peaks <code>4.0–10.5 mm</code>',
+    slicerL3: '<strong>Assembly &amp; Color Swap:</strong> Print <strong>Combined</strong> (recommended) with pause-at-Z swap: Ocean <code>0–4.0 mm</code> → Land <code>4.0–10.5 mm</code>. If printing <strong>Split</strong>, glue each continent permanently onto its ocean tile before play.',
     btnDownloadGuide: '📄 Download Print & Rules Guide (.txt)',
     btnOpenPrintCards: '🃏 Printable Rulebook & Cards Sheet',
     armyTag: (v) => `${v} ${v === 1 ? 'Army' : 'Armies'}`,
@@ -203,7 +203,7 @@ export const STRINGS = {
   },
 
   gr: {
-    appTitle: 'Αυτοκρατορίες της Αρχαιότητας',
+    appTitle: 'Μικρές Αυτοκρατορίες',
     appSub: 'Αρχαίοι Πολιτισμοί • Τοπογραφικό 3D Ταμπλό 540 × 360 mm',
     modePlay: '⚔️ Παιχνίδι',
     modePrint: '🖨️ 3D Εκτύπωση & STL',
@@ -350,7 +350,7 @@ export const STRINGS = {
     slicerGuideTitle: 'Οδηγός FDM Εκτύπωσης',
     slicerL1: '<strong>Ύψος Στρώσης:</strong> 0.20 mm ταμπλό / 0.16 mm μινιατούρες, 15% γέμισμα',
     slicerL2: '<strong>Υποστηρίγματα:</strong> Κανένα! Βουνά, πυξίδα &amp; τα 12 πιόνια εκτυπώνονται χωρίς supports.',
-    slicerL3: '<strong>Αλλαγή Χρώματος:</strong> Θάλασσα <code>0–4.0 mm</code> → Ξηρά &amp; Βουνά <code>4.0–10.5 mm</code>',
+    slicerL3: '<strong>Συναρμολόγηση &amp; Αλλαγή Χρώματος:</strong> Εκτυπώστε <strong>Ενιαίο</strong> (προτείνεται) με αλλαγή νήματος: Θάλασσα <code>0–4.0 mm</code> → Ξηρά <code>4.0–10.5 mm</code>. Αν εκτυπώσετε <strong>Χωριστό</strong>, κολλήστε μόνιμα κάθε ήπειρο στο κομμάτι της θάλασσας πριν το παιχνίδι.',
     btnDownloadGuide: '📄 Λήψη Οδηγού Εκτύπωσης (.txt)',
     btnOpenPrintCards: '🃏 Εκτυπώσιμο Βιβλίο Κανόνων & Κάρτες',
     armyTag: (v) => `${v} ${v === 1 ? 'Στρατός' : 'Στρατοί'}`,

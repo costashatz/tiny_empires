@@ -173,7 +173,7 @@ export class PrintWorkshopUI {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'empires-of-antiquity-print-guide.txt';
+      a.download = 'tiny-empires-print-guide.txt';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

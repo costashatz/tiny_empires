@@ -9,17 +9,16 @@ const RULEBOOK_CONTENT = {
     tabCards: '🃏 Empire Cards (18)',
     btnPrint: '🖨️ Print / Save PDF',
     btnClose: 'Close',
-    coverTitle: 'Empires of Antiquity',
+    coverTitle: 'Tiny Empires',
     coverSub: 'Ancient Civilizations Strategy Board Game • Ages 6+ • 2–4 Players • 15–20 Minutes',
-    captionBoard: 'The Ancient World Board: 6 interlocking sea tiles, 21 historic realms, mountain ranges, golden sea routes & compass rose.',
+    captionBoard: 'The Ancient World Board: 6 interlocking map tiles, 21 named historic realms, stone roads, golden sea routes & compass rose.',
     captionPieces: 'The Four Ancient Empires: Front = Soldier (1 Army) • Middle = Warship (3 Armies) • Back = Monument (5 Armies).',
     captionBattle: 'Battle Example (Hellas vs. Roma): Red rolls 6 & 3, White rolls 5 & 3 → 6 beats 5 (Defender loses 1), 3 ties 3 (Defender wins ties, Attacker loses 1).',
-    captionAssembly: 'Board Setup: Snap the 6 interlocking sea tiles together and seat each colored region into its matching bay.',
+    captionAssembly: 'Board Setup: Snap the 6 interlocking map tiles together like a jigsaw puzzle so the raised border frames the outside.',
 
     boxTitle: 'What’s in the Box',
     boxItems: [
-      '<strong>6 Interlocking Sea Tiles</strong> forming the Ancient World Board',
-      '<strong>6 Colored Regions</strong> divided into <strong>21 Historic Realms</strong>',
+      '<strong>6 Interlocking Map Tiles</strong> forming the Ancient World Board (6 regions, 21 named historic realms)',
       '<strong>4 Civilization Army Sets</strong> (14 Soldiers, 6 Warships &amp; 6 Monuments per empire)',
       '<strong>18 Empire Cards</strong> (6 Soldier, 6 Warship, 6 Monument)',
       '<strong>4 Battle Dice</strong> (2 Crimson Attack Dice + 2 Ivory Defense Dice)',
@@ -35,7 +34,7 @@ const RULEBOOK_CONTENT = {
 
     sec2Title: '2. Step-by-Step Setup',
     sec2List: [
-      '<strong>Assemble the Board:</strong> Snap the 6 interlocking sea tiles together so the raised frame surrounds the outside, and place each colored region into its matching sea tile.',
+      '<strong>Assemble the Board:</strong> Snap the 6 interlocking map tiles together like a jigsaw puzzle so the raised frame surrounds the outside and the golden sea routes line up across the tiles.',
       '<strong>Choose Empires &amp; First Player:</strong> Each player picks a civilization and takes its matching Soldiers, Warships, and Monuments. Everyone rolls 1 die—highest roll goes first, then play continues clockwise.',
       '<strong>Divide the 21 Realms:</strong> Deal or pick realms in turn order until all 21 are claimed (<em>2 players:</em> 10 each + 1 neutral realm with 2 armies; <em>3 players:</em> 7 each; <em>4 players:</em> 5 each, and the last player in turn order receives the 21st realm to balance going last).',
       '<strong>Place Starting Armies:</strong> Place <strong>2 armies</strong> on every realm you own. Then each player places <strong>3 extra bonus armies</strong> anywhere on their own realms to strengthen their favorite borders.',
@@ -60,7 +59,7 @@ const RULEBOOK_CONTENT = {
     sec4Intro: `Attacking is optional—you may attack as many times as you want, from any number of your realms, in any order, or skip straight to Phase 3.`,
     sec4Rules: [
       '<strong>Requirements to Attack:</strong> Choose one of your realms that has <strong>at least 2 armies</strong> (1 army must always stay behind to guard the realm).',
-      '<strong>Valid Targets:</strong> You may attack any rival realm that shares a <strong>land border groove</strong> OR is linked by a <strong>raised golden stepping-stone sea route</strong>.',
+      '<strong>Valid Targets:</strong> You may attack any rival realm connected to yours by a <strong>raised cobblestone land road</strong> OR by a <strong>harbor pier &amp; golden stepping-stone sea route</strong>.',
       '<strong>World Wrap-Around Route:</strong> The golden stepping stones on the far left of <em>Beringia</em> connect directly to the far right of <em>Scythia</em>—armies can sail across the edge of the world!',
     ],
     diceTableHead: ['Side', 'Armies on Realm', 'Dice Rolled'],
@@ -121,17 +120,16 @@ const RULEBOOK_CONTENT = {
     tabCards: '🃏 Κάρτες Αυτοκρατορίας (18)',
     btnPrint: '🖨️ Εκτύπωση / PDF',
     btnClose: 'Κλείσιμο',
-    coverTitle: 'Αυτοκρατορίες της Αρχαιότητας',
+    coverTitle: 'Μικρές Αυτοκρατορίες',
     coverSub: 'Επιτραπέζιο Στρατηγικής Αρχαίων Πολιτισμών • Ηλικίες 6+ • 2–4 Παίκτες • 15–20 Λεπτά',
-    captionBoard: 'Το Ταμπλό του Αρχαίου Κόσμου: 6 κουμπωτά κομμάτια θάλασσας, 21 ιστορικές περιοχές, οροσειρές, χρυσές θαλάσσιες γέφυρες & πυξίδα.',
+    captionBoard: 'Το Ταμπλό του Αρχαίου Κόσμου: 6 κουμπωτά κομμάτια χάρτη, 21 ονοματισμένες ιστορικές περιοχές, πέτρινοι δρόμοι, χρυσές θαλάσσιες γέφυρες & πυξίδα.',
     captionPieces: 'Οι Τέσσερις Αρχαίοι Πολιτισμοί: Μπροστά = Πολεμιστής (1) • Μέση = Πλοίο (3) • Πίσω = Μνημείο (5).',
     captionBattle: 'Παράδειγμα Μάχης (Ελλάς vs Ρώμη): Κόκκινα 6 & 3 εναντίον Άσπρα 5 & 3 → το 6 νικάει το 5 (-1 Αμυνόμενος), στο 3=3 κερδίζει ο Αμυνόμενος (-1 Επιτιθέμενος).',
-    captionAssembly: 'Συναρμολόγηση Ταμπλό: Κουμπώστε τα 6 κομμάτια της θάλασσας μεταξύ τους και τοποθετήστε κάθε χρωματιστή ήπειρο στη θέση της.',
+    captionAssembly: 'Συναρμολόγηση Ταμπλό: Κουμπώστε τα 6 κομμάτια του χάρτη μεταξύ τους σαν παζλ ώστε το ανάγλυφο πλαίσιο να περιβάλλει το ταμπλό.',
 
     boxTitle: 'Περιεχόμενα Παιχνιδιού',
     boxItems: [
-      '<strong>6 Κουμπωτά Κομμάτια Θάλασσας</strong> που σχηματίζουν το Ταμπλό του Αρχαίου Κόσμου',
-      '<strong>6 Χρωματιστές Ήπειροι</strong> χωρισμένες σε <strong>21 Ιστορικές Περιοχές</strong>',
+      '<strong>6 Κουμπωτά Κομμάτια Χάρτη</strong> που σχηματίζουν το Ταμπλό του Αρχαίου Κόσμου (6 ήπειροι, 21 ονοματισμένες περιοχές)',
       '<strong>4 Σετ Πολιτισμών</strong> (14 Πολεμιστές, 6 Πλοία &amp; 6 Μνημεία ανά πολιτισμό)',
       '<strong>18 Κάρτες Αυτοκρατορίας</strong> (6 Πολεμιστές, 6 Πλοία, 6 Μνημεία)',
       '<strong>4 Ζάρια Μάχης</strong> (2 Κόκκινα Επίθεσης + 2 Άσπρα Άμυνας)',
@@ -147,7 +145,7 @@ const RULEBOOK_CONTENT = {
 
     sec2Title: '2. Προετοιμασία Βήμα-Βήμα',
     sec2List: [
-      '<strong>Συναρμολόγηση Ταμπλό:</strong> Κουμπώστε τα 6 κομμάτια της θάλασσας ώστε το ανάγλυφο πλαίσιο να περιβάλλει το ταμπλό και τοποθετήστε κάθε χρωματιστή ήπειρο στη θέση της.',
+      '<strong>Συναρμολόγηση Ταμπλό:</strong> Κουμπώστε τα 6 κομμάτια του χάρτη μεταξύ τους σαν παζλ ώστε το ανάγλυφο πλαίσιο να περιβάλλει το ταμπλό και οι χρυσές θαλάσσιες διαδρομές να ευθυγραμμίζονται.',
       '<strong>Επιλογή Πολιτισμού &amp; Πρώτος Παίκτης:</strong> Κάθε παίκτης διαλέγει έναν πολιτισμό και παίρνει τους Πολεμιστές, τα Πλοία και τα Μνημεία του. Όλοι ρίχνουν 1 ζάρι—ο μεγαλύτερος αριθμός παίζει πρώτος και η σειρά συνεχίζει δεξιόστροφα.',
       '<strong>Μοίρασμα των 21 Περιοχών:</strong> Μοιράστε τις 21 περιοχές ισότιμα (<em>2 παίκτες:</em> από 10 + 1 ουδέτερη με 2 στρατούς· <em>3 παίκτες:</em> από 7· <em>4 παίκτες:</em> από 5, και ο τελευταίος παίκτης στη σειρά παίρνει την 21η περιοχή για ισορροπία).',
       '<strong>Αρχικοί Στρατοί:</strong> Τοποθετήστε <strong>2 στρατούς</strong> σε κάθε περιοχή σας. Στη συνέχεια κάθε παίκτης τοποθετεί <strong>3 επιπλέον στρατούς</strong> σε όποιες δικές του περιοχές θέλει για να ενισχύσει τα σύνορά του.',
@@ -172,7 +170,7 @@ const RULEBOOK_CONTENT = {
     sec4Intro: `Η επίθεση είναι προαιρετική—μπορείς να επιτεθείς όσες φορές θέλεις, από όποιες περιοχές σου θέλεις, με όποια σειρά θέλεις, ή να περάσεις κατευθείαν στη Φάση 3.`,
     sec4Rules: [
       '<strong>Προϋπόθεση Επίθεσης:</strong> Διάλεξε μια δική σου περιοχή με <strong>τουλάχιστον 2 στρατούς</strong> (1 στρατός πρέπει πάντα να μένει πίσω ως φρουρά).',
-      '<strong>Έγκυροι Στόχοι:</strong> Μπορείς να επιτεθείς σε οποιαδήποτε εχθρική περιοχή που ακουμπάει από <strong>κοινό χερσαίο σύνορο</strong> Ή συνδέεται με <strong>χρυσή θαλάσσια γέφυρα</strong>.',
+      '<strong>Έγκυροι Στόχοι:</strong> Μπορείς να επιτεθείς σε οποιαδήποτε εχθρική περιοχή συνδέεται με τη δική σου μέσω <strong>ανάγλυφου πέτρινου δρόμου</strong> Ή μέσω <strong>λιμανιού &amp; χρυσής θαλάσσιας γέφυρας</strong>.',
       '<strong>Περίπλους του Κόσμου:</strong> Οι χρυσές θαλάσσιες πέτρες στο αριστερό άκρο της <em>Βεριγγίας</em> ενώνονται απευθείας με το δεξί άκρο της <em>Σκυθίας</em>—οι στρατοί μπορούν να πλεύσουν από τη μία άκρη του χάρτη στην άλλη!',
     ],
     diceTableHead: ['Πλευρά', 'Στρατοί στην Περιοχή', 'Ζάρια που Ρίχνει'],
@@ -759,7 +757,7 @@ export class RulebookUI {
       <html lang="${getLang() === 'gr' ? 'el' : 'en'}">
       <head>
         <meta charset="UTF-8" />
-        <title>Empires of Antiquity — Official Rulebook</title>
+        <title>${getLang() === 'gr' ? 'Μικρές Αυτοκρατορίες — Επίσημοι Κανόνες' : 'Tiny Empires — Official Rulebook'}</title>
         <style>
           @page {
             size: A4 portrait;

@@ -174,7 +174,7 @@ ${links}`;
   }).join('\n\n');
 
   return `====================================================================
-EMPIRES OF ANTIQUITY — 3D PRINTING & TABLETOP GUIDE
+TINY EMPIRES — 3D PRINTING & TABLETOP GUIDE
 ====================================================================
 
 1. PHYSICAL TOPOGRAPHIC BOARD SPECIFICATIONS
@@ -185,12 +185,17 @@ EMPIRES OF ANTIQUITY — 3D PRINTING & TABLETOP GUIDE
    - Jigsaw Clearance Used: ${tolerance.toFixed(2)} mm
    - Supports Required: NONE (flat bottom on Z = 0, support-free geometry)
 
-2. RECOMMENDED FDM SLICER SETTINGS
+2. RECOMMENDED FDM SLICER SETTINGS & BOARD ASSEMBLY
    - Nozzle: 0.4 mm | Layer Height: 0.16–0.20 mm | 3 walls | 15% Gyroid infill
-   - Pause-at-Height (Combined Plates):
-     0.0 mm -> 4.4 mm: Aegean Ocean Blue PLA (rippled ocean heightmap)
-     4.4 mm -> 11.0 mm: Ancient Realm Color (meadows, forests, rivers & slopes)
-     11.0 mm+: Optional White PLA swap for snow-capped mountain summits!
+   - Recommended Print Mode: COMBINED plates (continents fused directly onto ocean tiles!).
+     Pause-at-Height Color Swap:
+       0.0 mm -> 4.4 mm: Aegean Ocean Blue PLA (rippled ocean heightmap)
+       4.4 mm -> 10.5 mm: Ancient Realm Color (meadows, roads, nameplates & forests)
+       10.5 mm+: Optional White PLA swap for snow-capped mountain summits!
+   - Optional SPLIT Mode (Multi-Color Continents):
+     If you print Ocean and Continent STLs separately, glue each continent permanently
+     into its matching ocean tile (CA superglue / PLA glue) before playing so the 6
+     interlocking map tiles simply snap together like a jigsaw puzzle during setup!
 
 3. ANCIENT CIVILIZATIONS PIECE SETS (104 Miniatures Total for 4 Players)
 ${civLines}

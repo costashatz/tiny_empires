@@ -1,9 +1,11 @@
 {
-  "name": "risk-kids",
+  "name": "tiny-empires",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "A lightweight, kid-friendly 3D Risk board game with built-in 3D-printable STL export",
+  "author": "Konstantinos Chatzilygeroudis <costashatz@upatras.gr>",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

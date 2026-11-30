@@ -1,5 +1,5 @@
 /**
- * Empires of Antiquity — Risk Kids 3D
+ * Tiny Empires — 3D Ancient Strategy Board Game
  * Single Source of Truth for Topographic Heightmap World Board, Civilizations & Cards
  *
  * Units: 1 unit = 1 millimeter (mm)
