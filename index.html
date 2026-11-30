@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empires of Antiquity — Risk Kids 3D</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Top Navigation Bar -->
+    <header id="top-bar" class="glass-panel">
+      <div class="brand">
+        <span class="brand-badge">🏛️</span>
+        <div>
+          <h1 id="brand-title">Empires of Antiquity</h1>
+          <span id="brand-sub" class="brand-sub">Ancient Civilizations • 450 × 300 mm Printable 3D Board</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist">
+        <button id="btn-mode-play" class="mode-btn active" data-mode="play">
+          ⚔️ Play Game
+        </button>
+        <button id="btn-mode-print" class="mode-btn" data-mode="print">
+          🖨️ 3D Print &amp; STL Studio
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="btn-lang-en" class="lang-btn active" data-lang="en">EN</button>
+          <button id="btn-lang-gr" class="lang-btn" data-lang="gr">ΕΛ</button>
+        </div>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound Effects">🔊</button>
+        <button id="btn-bot-speed" class="secondary-btn small-pad" title="Bot Speed">🚶 Normal</button>
+        <button id="btn-reset-cam" class="icon-btn" title="Reset Camera">🎥</button>
+        <button id="btn-rules" class="secondary-btn small-pad" title="Illustrated Rulebook &amp; Cards">📖 Rulebook</button>
+        <button id="btn-new-game" class="primary-btn small">New Game</button>
+      </div>
+    </header>
+
+    <!-- PLAY MODE HUD -->
+    <div id="play-hud">
+      <!-- Live Action Headline Pop-Up (Human & Bot moves) -->
+      <div id="action-headline" class="action-headline hidden" aria-live="polite">
+        <span id="headline-icon" class="headline-icon">⚔️</span>
+        <div class="headline-copy">
+          <div id="headline-title" class="headline-title"></div>
+          <div id="headline-sub" class="headline-sub"></div>
+        </div>
+      </div>
+
+      <section id="turn-panel" class="glass-panel">
+        <div class="player-turn-row">
+          <span id="current-player-dot" class="player-dot"></span>
+          <div>
+            <div id="current-player-name" class="player-name">Ancient Greeks</div>
+            <div id="turn-counter" class="turn-sub">Turn 1 • Goal: 12 Realms</div>
+          </div>
+          <div id="reinforce-badge" class="reinforce-badge hidden">
+            +<span id="reinforce-count">3</span>
+          </div>
+        </div>
+
+        <div class="phase-steps">
+          <div class="phase-pill" data-phase="reinforce" id="pill-reinforce">1. Reinforce</div>
+          <div class="phase-pill" data-phase="attack" id="pill-attack">2. Attack</div>
+          <div class="phase-pill" data-phase="fortify" id="pill-fortify">3. Fortify</div>
+        </div>
+
+        <p id="instruction-text" class="instruction-text">
+          Click your realms to add armies!
+        </p>
+
+        <div class="phase-actions">
+          <button id="btn-undo" class="secondary-btn" title="Undo (Ctrl+Z)" disabled>↩ Undo</button>
+          <button id="btn-next-phase" class="primary-btn">Next Phase →</button>
+        </div>
+
+        <!-- 3-Symbol Empire Cards Hand Tray -->
+        <div id="cards-tray" class="cards-tray">
+          <div class="cards-tray-head">
+            <span id="cards-tray-title">Empire Cards</span>
+            <span id="cards-earned-tag" class="cards-earned-tag hidden">✨ Card earned!</span>
+          </div>
+          <div id="cards-hand-row" class="cards-hand-row"></div>
+          <button id="btn-trade-cards" class="trade-cards-btn hidden">
+            🃏 Trade Set (+4 Armies!)
+          </button>
+        </div>
+      </section>
+
+      <aside id="players-panel" class="glass-panel">
+        <div id="players-panel-title" class="panel-title">Ancient Empires</div>
+        <div id="players-list" class="players-list"></div>
+        <div class="piece-legend">
+          <div id="legend-civ-title" class="legend-title">Greeks Units</div>
+          <div id="legend-civ-row" class="legend-row"></div>
+        </div>
+      </aside>
+
+      <div id="territory-card" class="glass-panel hidden">
+        <div class="territory-header">
+          <span id="tc-continent-dot" class="continent-dot"></span>
+          <strong id="tc-name">Hellas</strong>
+          <span id="tc-continent" class="tc-sub">Mediterranean (+2)</span>
+        </div>
+        <div class="territory-stats">
+          <span><span id="tc-empire-lbl">Empire</span>: <strong id="tc-owner">Ancient Greeks</strong></span>
+          <span><span id="tc-armies-lbl">Armies</span>: <strong id="tc-armies">3</strong></span>
+        </div>
+      </div>
+
+      <section id="combat-panel" class="glass-panel hidden">
+        <div class="combat-header">
+          <span id="combat-from" class="combat-side">Hellas</span>
+          <span class="combat-vs">⚔️</span>
+          <span id="combat-to" class="combat-side">Persia</span>
+        </div>
+        <div id="combat-dice-result" class="combat-dice-result">
+          <div class="dice-group">
+            <span id="lbl-attacker" class="dice-label">Attacker</span>
+            <div id="atk-dice-display" class="dice-chips">—</div>
+          </div>
+          <div class="dice-group">
+            <span id="lbl-defender" class="dice-label">Defender</span>
+            <div id="def-dice-display" class="dice-chips">—</div>
+          </div>
+        </div>
+        <div id="combat-status" class="combat-status">Roll dice to battle!</div>
+        <div class="combat-actions">
+          <button id="btn-roll-attack" class="danger-btn">🎲 Roll Battle!</button>
+          <button id="btn-cancel-combat" class="secondary-btn">Cancel</button>
+        </div>
+      </section>
+
+      <section id="move-panel" class="glass-panel hidden">
+        <h3 id="move-title">Move Armies</h3>
+        <p id="move-subtitle">From Hellas to Persia</p>
+        <div class="move-slider-row">
+          <button id="btn-move-minus" class="icon-btn">−</button>
+          <input id="move-slider" type="range" min="1" max="5" value="1" />
+          <button id="btn-move-plus" class="icon-btn">+</button>
+          <span id="move-value" class="move-value">1</span>
+        </div>
+        <div class="move-actions">
+          <button id="btn-confirm-move" class="primary-btn">Confirm Move</button>
+          <button id="btn-cancel-move" class="secondary-btn">Cancel</button>
+        </div>
+      </section>
+
+      <div id="game-log" class="glass-panel">
+        <div id="log-entries"></div>
+      </div>
+    </div>
+
+    <!-- 3D PRINT & STL STUDIO SIDEBAR -->
+    <aside id="print-workshop" class="glass-panel hidden">
+      <div class="workshop-header">
+        <h2 id="ws-title">🖨️ 3D Print &amp; STL Studio</h2>
+        <p id="ws-sub" class="workshop-sub">1:1 mm scale • Z-up • Support-free FDM Pieces + Framed World Board</p>
+      </div>
+
+      <div class="workshop-section">
+        <div class="section-title-row">
+          <span id="ws-civ-title" class="section-title">Civilization Piece Set</span>
+          <button id="btn-zoom-showcase" class="tiny-btn">🔍 Zoom Pieces</button>
+        </div>
+        <div id="civ-selector-tabs" class="civ-tabs"></div>
+        <div id="civ-piece-exports" class="civ-piece-list"></div>
+        <button id="btn-export-die" class="export-btn full-width" style="margin-top:6px;">
+          🎲 20mm Ancient Die (.stl)
+        </button>
+
+        <div class="thingiverse-box">
+          <div id="ws-thing-title" class="section-title" style="margin-bottom:5px;">🌐 Thingiverse &amp; Printables STLs</div>
+          <p id="ws-thing-hint" class="tiny-hint">Download any STL below (or your own), then click Import .stl above to load it live onto the 3D board!</p>
+          <div id="thingiverse-links" class="thingiverse-links"></div>
+        </div>
+      </div>
+
+      <div class="workshop-section">
+        <div id="ws-plates-title" class="section-title">Framed Jigsaw Plates (150 × 150 mm)</div>
+        <label class="control-label">
+          <span id="ws-explode-lbl">Exploded Assembly View</span>
+          <span id="explode-val">0%</span>
+        </label>
+        <input id="slider-explode" type="range" min="0" max="100" value="0" />
+
+        <label class="control-label">
+          <span id="ws-tol-lbl">Jigsaw &amp; Pocket Clearance</span>
+          <span id="tolerance-val">0.25 mm</span>
+        </label>
+        <input id="slider-tolerance" type="range" min="15" max="40" value="25" />
+
+        <label class="control-label">
+          <span id="ws-bed-lbl">Printer Bed Guide</span>
+        </label>
+        <div class="bed-buttons">
+          <button id="bed-btn-off" class="bed-btn" data-bed="0">Off</button>
+          <button class="bed-btn" data-bed="180">180 mm</button>
+          <button class="bed-btn active" data-bed="220">220 mm</button>
+          <button class="bed-btn" data-bed="256">256 mm</button>
+        </div>
+
+        <label class="control-label" style="margin-top: 8px;">
+          <span id="ws-quality-lbl">Preview Mesh Detail (STLs Always Ultra)</span>
+        </label>
+        <div class="export-style-row" style="margin-bottom: 6px;">
+          <button id="qual-btn-fast" class="qual-btn active" data-quality="fast">⚡ Fast Play</button>
+          <button id="qual-btn-ultra" class="qual-btn" data-quality="ultra">✨ Ultra-Smooth (0.78mm)</button>
+        </div>
+
+        <label class="control-label" style="margin-top: 8px;">
+          <span id="ws-style-lbl">Board Export Style</span>
+        </label>
+        <div class="export-style-row" style="margin-bottom: 8px;">
+          <button id="style-btn-combined" class="style-btn active" data-style="combined">Combined (Pause-at-Z)</button>
+          <button id="style-btn-split" class="style-btn" data-style="split">Split (Ocean + Land)</button>
+        </div>
+        <div id="plate-export-list" class="export-grid"></div>
+      </div>
+
+      <div class="workshop-section print-guide-box">
+        <div id="ws-guide-title" class="section-title">FDM Slicer Quick Guide</div>
+        <ul>
+          <li id="ws-guide-l1"><strong>Layer Height:</strong> 0.20 mm board / 0.16 mm miniatures, 15% infill</li>
+          <li id="ws-guide-l2"><strong>Supports:</strong> None required! Relief mountains, compass &amp; all 12 pieces are support-free.</li>
+          <li id="ws-guide-l3"><strong>Color Swap:</strong> Ocean <code>0–4.0 mm</code> → Realm Land &amp; Peaks <code>4.0–10.5 mm</code></li>
+        </ul>
+        <button id="btn-ws-open-cards" class="primary-btn full-width" style="margin-bottom:6px;">🃏 Printable Rulebook &amp; Cards Sheet</button>
+        <button id="btn-export-guide" class="secondary-btn full-width">📄 Download Print &amp; Rules Guide (.txt)</button>
+      </div>
+    </aside>
+
+    <input id="stl-file-input" type="file" accept=".stl" class="hidden" />
+
+    <!-- NEW GAME MODAL -->
+    <div id="modal-new-game" class="modal-backdrop hidden">
+      <div class="modal-card glass-panel">
+        <h2 id="ng-title">🏛️ Rise of Ancient Empires</h2>
+        <div class="form-row">
+          <label id="ng-num-lbl" for="select-players">Number of Empires</label>
+          <select id="select-players">
+            <option value="2">2 Empires</option>
+            <option value="3">3 Empires</option>
+            <option value="4" selected>4 Empires</option>
+          </select>
+        </div>
+        <div id="player-config-list" class="player-config-list"></div>
+        <div class="form-row">
+          <label id="ng-vic-lbl" for="select-victory">Victory Condition</label>
+          <select id="select-victory">
+            <option id="opt-vic-quick" value="quick" selected>Quick Conquest (First to 12 Realms)</option>
+            <option id="opt-vic-dom" value="domination">World Empire (All 21 Realms)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-start-game" class="primary-btn">March to Glory!</button>
+          <button id="btn-close-new-game" class="secondary-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ILLUSTRATED BILINGUAL RULEBOOK & PRINTABLE CARDS MODAL -->
+    <div id="modal-rulebook" class="modal-backdrop hidden">
+      <div class="rulebook-modal glass-panel">
+        <div class="rulebook-header">
+          <h2 id="rulebook-modal-title">📖 Illustrated Rulebook &amp; Printable Cards</h2>
+          <div class="rulebook-header-actions">
+            <button id="btn-print-rulebook" class="primary-btn small">🖨️ Print / Save PDF</button>
+            <button id="btn-close-rulebook" class="secondary-btn small-pad">Close</button>
+          </div>
+        </div>
+        <div class="rulebook-tabs">
+          <button id="tab-rulebook-rules" class="rb-tab active">📖 Illustrated Rulebook</button>
+          <button id="tab-rulebook-cards" class="rb-tab">🃏 Printable 18-Card Deck</button>
+        </div>
+        <div id="rulebook-body" class="rulebook-body"></div>
+      </div>
+    </div>
+
+    <!-- VICTORY MODAL -->
+    <div id="modal-victory" class="modal-backdrop hidden">
+      <div class="modal-card glass-panel victory-card">
+        <div class="victory-trophy">🏆</div>
+        <h2 id="victory-title">Ancient Greeks Triumph!</h2>
+        <p id="victory-subtitle">Conquered 12 realms in 8 turns!</p>
+        <div class="modal-actions">
+          <button id="btn-victory-new" class="primary-btn">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

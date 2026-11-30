@@ -1,0 +1,18 @@
+{
+  "name": "risk-kids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A lightweight, kid-friendly 3D Risk board game with built-in 3D-printable STL export",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
